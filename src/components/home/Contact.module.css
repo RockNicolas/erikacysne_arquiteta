@@ -11,3 +11,9 @@
 .list a:hover { color: var(--gold2); }
 .list small { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
 @media (max-width: 600px) { .list a { font-size: 15px; } .handle { letter-spacing: 0.1em; } }
+@media (max-width: 600px) {
+  .contact { padding-block: 80px; }
+  .content .title { font-size: 36px; }
+  .ctas { flex-direction: column; margin: 28px 0 40px; }
+  .list a { font-size: 14px; }
+}

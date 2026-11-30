@@ -13,3 +13,13 @@
 }
 @media (max-width: 800px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .process { padding-block: 64px; }
+  .head { margin-bottom: 32px; }
+  .steps { row-gap: 26px; }
+  .step { padding: 0 0 0 34px; }
+  .dot { top: 7px; width: 11px; height: 11px; }
+  .step h3 { font-size: 22px; }
+  .duration { margin: 6px 0 8px; font-size: 10px; }
+  .step p { font-size: 13.5px; }
+}

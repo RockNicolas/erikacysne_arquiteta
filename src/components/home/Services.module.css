@@ -14,3 +14,12 @@
 }
 @media (max-width: 980px) { .card { flex-basis: 40%; } }
 @media (max-width: 600px) { .card { flex-basis: 100%; } .partners { gap: 10px 24px; } }
+@media (max-width: 600px) {
+  .services { padding-block: 64px; }
+  .head { margin-bottom: 28px; }
+  .card { padding: 22px 22px 24px; }
+  .card span { font-size: 30px; }
+  .card h3 { font-size: 21px; margin: 12px 0 8px; }
+  .card p { font-size: 13.5px; }
+  .partners { margin-top: 28px; font-size: 10.5px; letter-spacing: 0.2em; }
+}

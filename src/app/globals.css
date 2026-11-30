@@ -8,11 +8,12 @@
   --text: #d7cfc2;
   --mut: #b3aa9b;
   --pad: clamp(20px, 6vw, 96px);
+  --header: 74px;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
 body {
   margin: 0;
   background: var(--ink);
@@ -64,13 +65,19 @@ section[id] { scroll-margin-top: 60px; }
   font-weight: 500;
   transition: background 0.4s, color 0.4s, transform 0.4s, border-color 0.4s;
 }
-.btn:hover { background: transparent; color: var(--gold2); transform: translateY(-2px); }
+@media (hover: hover) { .btn:hover { background: transparent; color: var(--gold2); transform: translateY(-2px); } }
 .btn-ghost { background: transparent; color: var(--ivory); border-color: rgba(232, 207, 160, 0.5); }
-.btn-ghost:hover { border-color: var(--gold2); }
+@media (hover: hover) { .btn-ghost:hover { border-color: var(--gold2); } }
 
 @media (max-width: 600px) {
-  body { font-size: 16px; }
   .btn { padding: 0 20px; font-size: 12px; }
 }
 /* Blocos que entram pela lateral não podem alargar a página. */
-main { overflow-x: clip; }
+main { position: relative; width: 100%; overflow-x: hidden; overflow-x: clip; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; line-height: 1.6; }
+  .h2 { font-size: 31px; }
+  .kicker { font-size: 10.5px; letter-spacing: 0.24em; margin-bottom: 12px; }
+  .btn { min-height: 46px; font-size: 11px; letter-spacing: 0.16em; }
+}

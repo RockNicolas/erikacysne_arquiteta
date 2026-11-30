@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Monogram } from "@/components/ui/Monogram";
 import { nav, site, whatsappUrl } from "@/content/site";
 import { ui } from "@/content/ui";
+import { MobileMenu } from "./MobileMenu";
 import styles from "./Header.module.css";
 
 export function Header() {
@@ -32,6 +33,7 @@ export function Header() {
       <a className={`btn ${styles.cta}`} href={whatsappUrl()} target="_blank" rel="noopener">
         {ui.schedule}
       </a>
+      <MobileMenu />
     </header>
   );
 }

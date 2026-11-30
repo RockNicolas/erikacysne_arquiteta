@@ -19,6 +19,9 @@ export const ui = {
   home: "Erika Cysne, início",
   sections: "Seções",
   scroll: "role",
+  openMenu: "Abrir menu",
+  closeMenu: "Fechar menu",
+  home_link: "Início",
   notFoundTitle: "Página não encontrada",
   notFoundCta: "Voltar ao início",
 } as const;

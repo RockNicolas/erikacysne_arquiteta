@@ -30,3 +30,11 @@
   .wide { grid-column: auto; }
   .more { display: none; }
 }
+@media (max-width: 600px) {
+  .head { padding-top: 104px; }
+  .head h1 { font-size: 46px; }
+  .head p { font-size: 13.5px; }
+  .grid { grid-auto-rows: 230px; }
+  .info { padding: 44px 18px 16px; }
+  .info b { font-size: 23px; }
+}

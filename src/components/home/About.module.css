@@ -9,3 +9,9 @@
   .about { grid-template-columns: minmax(0, 1fr); }
   .photo { justify-self: center; max-width: 380px; }
 }
+@media (max-width: 600px) {
+  .about { padding-block: 64px; gap: 44px; }
+  .photo { max-width: 280px; }
+  .frame { inset: -12px 12px 12px -12px; }
+  .text .sign { font-size: 32px; }
+}

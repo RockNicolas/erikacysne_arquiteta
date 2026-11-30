@@ -23,3 +23,11 @@
   .interiors, .exteriors { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 240px; }
   .grid .cell:nth-child(n) { grid-column: auto; grid-row: auto; }
 }
+@media (max-width: 600px) {
+  .work { padding-block: 64px; }
+  .head { margin-bottom: 28px; }
+  .second { margin-top: 56px; }
+  .interiors, .exteriors { grid-auto-rows: 218px; gap: 10px; }
+  .tile span { padding: 36px 16px 14px; font-size: 10.5px; letter-spacing: 0.18em; }
+  .all { margin-top: 32px; }
+}

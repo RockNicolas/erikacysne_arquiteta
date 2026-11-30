@@ -22,3 +22,8 @@
   .gallery { grid-template-columns: minmax(0, 1fr); }
   .pager a { padding: 24px 18px; }
 }
+@media (max-width: 600px) {
+  .head h1 { font-size: 38px; }
+  .back { margin-bottom: 14px; }
+  .cta { padding-block: 36px; }
+}

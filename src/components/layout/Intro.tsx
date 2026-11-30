@@ -15,8 +15,8 @@ export function Intro() {
 
   return (
     <div className={styles.intro} data-intro="" aria-hidden="true">
-      <div className={`${styles.panel} ${styles.top}`} />
-      <div className={`${styles.panel} ${styles.bottom}`} />
+      {/* A "janela": começa do tamanho da moldura da logo e cresce até revelar o site. */}
+      <div className={styles.portal} />
       <div className={styles.center}>
         <div className={styles.mark}>
           <svg viewBox="0 0 120 120">

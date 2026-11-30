@@ -21,4 +21,3 @@
 @keyframes down { to { transform: translateY(100%); } }
 @keyframes off { to { visibility: hidden; } }
 @media (max-width: 600px) { .mark { transform: scale(0.8); } .name { font-size: 15px; } }
-@media (prefers-reduced-motion: reduce) { .intro { display: none; } }

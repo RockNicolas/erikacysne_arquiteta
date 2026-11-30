@@ -7,7 +7,7 @@ export function Deliverables() {
   return (
     <section className={styles.deliver}>
       <div className={styles.image}>
-        <Image src={deliverables.image.src} alt={deliverables.image.alt} fill sizes="(max-width: 980px) 100vw, 50vw" />
+        <Image src={deliverables.image.src} alt={deliverables.image.alt} fill sizes="(max-width: 980px) 140vw, 70vw" />
       </div>
       <div className={styles.text}>
         <Reveal>
@@ -19,7 +19,7 @@ export function Deliverables() {
         <ul>
           {deliverables.items.map((item, i) => (
             <li key={item}>
-              <Reveal delay={i * 0.05}>{item}</Reveal>
+              <Reveal from="right" delay={i * 0.08}>{item}</Reveal>
             </li>
           ))}
         </ul>

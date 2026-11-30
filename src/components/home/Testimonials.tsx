@@ -11,13 +11,11 @@ export function Testimonials() {
       <Reveal>
         <div className={styles.viewport} tabIndex={0}>
           <div className={styles.track}>
-            {testimonials.map((t) => (
-              <TestimonialCard key={t.quote} testimonial={t} />
-            ))}
-            {/* Cópia para o giro contínuo, escondida de leitores de tela. */}
-            {testimonials.map((t) => (
-              <TestimonialCard key={`copy-${t.quote}`} testimonial={t} duplicate />
-            ))}
+            {/* 4 voltas da lista: metade da faixa cobre até telas ultrawide, sem buraco no loop.
+                Só a primeira é lida por leitores de tela. */}
+            {[0, 1, 2, 3].map((round) =>
+              testimonials.map((t) => <TestimonialCard key={`${round}-${t.quote}`} testimonial={t} duplicate={round > 0} />),
+            )}
           </div>
         </div>
       </Reveal>

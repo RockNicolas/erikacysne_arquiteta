@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Intro } from "@/components/layout/Intro";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/content/site";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <MotionProvider>
           <Intro />
           <Header />
+          <ScrollProgress />
           <main>{children}</main>
           <Footer />
           <WhatsAppButton />

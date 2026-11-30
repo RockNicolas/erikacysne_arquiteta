@@ -25,7 +25,9 @@ export const nav = [
   { label: "Contato", href: "/#contato" },
 ] as const;
 
-export function whatsappUrl(message?: string): string {
-  const text = message ? `?text=${encodeURIComponent(message)}` : "";
-  return `https://wa.me/${contact.whatsapp}${text}`;
+/** Mensagem que já chega preenchida na conversa. */
+const defaultMessage = "Olá, Erika! Vi o seu site e gostaria de conversar sobre um projeto.";
+
+export function whatsappUrl(message: string = defaultMessage): string {
+  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import type { ProjectImage } from "@/content/projects";
 import { ui } from "@/content/ui";
 import { Lightbox } from "./Lightbox";
@@ -14,7 +15,8 @@ export function Gallery({ title, images }: { title: string; images: ProjectImage
     <>
       <div className={styles.gallery}>
         {images.map((image, i) => (
-          <button key={image.src} type="button" className={styles.shot} onClick={() => setOpen(i)} aria-label={`${ui.enlarge(i + 1)}: ${image.alt}`}>
+          <Reveal key={image.src} className={styles.frame} from="zoom">
+          <button type="button" className={styles.shot} onClick={() => setOpen(i)} aria-label={`${ui.enlarge(i + 1)}: ${image.alt}`}>
             <Image
               src={image.src}
               alt={image.alt}
@@ -24,6 +26,7 @@ export function Gallery({ title, images }: { title: string; images: ProjectImage
               loading={i === 0 ? "eager" : "lazy"}
             />
           </button>
+          </Reveal>
         ))}
       </div>
       {open !== null && <Lightbox title={title} images={images} index={open} onChange={setOpen} onClose={() => setOpen(null)} />}

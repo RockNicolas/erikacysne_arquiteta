@@ -9,15 +9,16 @@
 .tabs button[aria-pressed="true"] { color: var(--gold2); }
 .tabs button[aria-pressed="true"]::after { transform: scaleX(1); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 400px; grid-auto-flow: dense; gap: 10px; padding: 24px var(--pad) clamp(70px, 8vw, 110px); }
-.card { position: relative; overflow: clip; background: #1b1814; animation: rise 0.8s var(--ease) both; }
+.card { position: relative; }
+.link { position: absolute; inset: 0; overflow: clip; background: #1b1814; }
 .wide { grid-column: span 2; }
-.card img { object-fit: cover; filter: brightness(0.95); transition: transform 1.4s var(--ease), filter 0.8s; }
-.card:hover img, .card:focus-visible img { transform: scale(1.06); filter: brightness(0.7); }
+.card img { object-fit: cover; transition: transform 1.4s var(--ease), filter 0.8s; }
+.link:hover img, .link:focus-visible img { transform: scale(1.06); filter: brightness(0.7); }
 .info { position: absolute; inset: auto 0 0 0; padding: 60px 28px 24px; background: linear-gradient(0deg, #0d0c0ae6, transparent); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .info b { display: block; font-family: var(--font-serif), serif; font-weight: 400; font-size: 30px; line-height: 1.05; }
 .info small { display: block; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin-top: 8px; }
 .more { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold2); white-space: nowrap; opacity: 0; transform: translateX(-10px); transition: opacity 0.5s, transform 0.5s; }
-.card:hover .more { opacity: 1; transform: none; }
+.link:hover .more { opacity: 1; transform: none; }
 .count { position: absolute; z-index: 1; top: 18px; right: 18px; font-size: 11px; letter-spacing: 0.14em; background: #0d0c0acc; color: var(--gold2); padding: 6px 10px; }
 .cta { display: flex; justify-content: center; padding: 0 var(--pad) clamp(80px, 9vw, 130px); }
 @keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }

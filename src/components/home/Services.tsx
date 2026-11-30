@@ -10,7 +10,7 @@ export function Services() {
       <div className={styles.grid}>
         {services.cards.map((card, i) => (
           <article key={card.title} className={styles.card}>
-            <Reveal delay={i * 0.08}>
+            <Reveal delay={i * 0.12}>
               <span>{String(i + 1).padStart(2, "0")}</span>
               <h3>{card.title}</h3>
               <p>{card.text}</p>

@@ -5,12 +5,11 @@
 .head h1 { font-family: var(--font-serif), serif; font-weight: 400; font-size: clamp(44px, 6vw, 92px); line-height: 1; margin: 0; }
 .count { margin: 14px 0 0; color: var(--mut); font-size: 14px; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 var(--pad); max-width: 1400px; margin: 0 auto; }
-.shot { appearance: none; border: 0; padding: 0; background: #1b1814; cursor: zoom-in; overflow: clip; }
-.shot:first-child { grid-column: 1 / -1; justify-self: center; width: 100%; }
-.shot:last-child:nth-child(even) { grid-column: 1 / -1; }
+.shot { width: 100%; height: 100%; appearance: none; border: 0; padding: 0; background: #1b1814; cursor: zoom-in; overflow: clip; }
+.frame:first-child, .frame:last-child:nth-child(even) { grid-column: 1 / -1; }
 .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.shot:not(:first-child) img { aspect-ratio: 3 / 2; }
-.shot:first-child img { height: auto; max-height: 78vh; }
+.frame:not(:first-child) img { aspect-ratio: 3 / 2; }
+.frame:first-child img { height: auto; max-height: 78vh; }
 .shot:hover img { transform: scale(1.03); }
 .cta { display: flex; justify-content: center; padding: 56px var(--pad); }
 .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }

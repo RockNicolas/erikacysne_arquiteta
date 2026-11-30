@@ -13,10 +13,10 @@ interface Item {
 export function FeaturedGrid({ items, variant }: { items: Item[]; variant: "interiors" | "exteriors" }) {
   return (
     <div className={`${styles.grid} ${styles[variant]}`}>
-      {items.map((item) => (
-        <Reveal key={item.slug} className={styles.cell}>
+      {items.map((item, i) => (
+        <Reveal key={item.slug} className={styles.cell} from="zoom" delay={(i % 4) * 0.12}>
           <Link href={`/projetos/${item.slug}`} className={styles.tile}>
-            <Image src={item.image} alt={item.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 45vw" />
+            <Image src={item.image} alt={item.alt} fill sizes="(max-width: 600px) 120vw, (max-width: 980px) 70vw, 60vw" />
             <span>{item.label}</span>
           </Link>
         </Reveal>

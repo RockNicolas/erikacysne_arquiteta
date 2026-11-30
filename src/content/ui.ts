@@ -6,6 +6,7 @@ export const ui = {
   allProjects: "Ver todos os projetos",
   viewProject: "Ver projeto →",
   backToProjects: "← Todos os projetos",
+  backToHome: "← Voltar ao início",
   previousProject: "Projeto anterior",
   nextProject: "Próximo projeto",
   images: (n: number) => `${n} ${n === 1 ? "imagem" : "imagens"}`,

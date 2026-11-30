@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackLink } from "@/components/projects/BackLink";
 import { Gallery } from "@/components/projects/Gallery";
 import { ProjectPager } from "@/components/projects/ProjectPager";
 import { categories, getProject, projects } from "@/content/projects";
@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className={styles.page}>
       <header className={styles.head}>
-        <Link href="/projetos" className={styles.back}>{ui.backToProjects}</Link>
+        <BackLink />
         <p className="kicker">{categories[project.category]}</p>
         <h1>{project.title}</h1>
         <p className={styles.count}>{ui.images(project.images.length)}</p>

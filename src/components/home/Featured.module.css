@@ -8,7 +8,7 @@
 .exteriors { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 280px; }
 .exteriors .cell:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 .cell { position: relative; }
-.tile { position: absolute; inset: 0; overflow: clip; background: #1b1814; }
+.tile { scroll-margin-top: 150px; position: absolute; inset: 0; overflow: clip; background: #1b1814; }
 .tile img { object-fit: cover; transition: transform 1.4s var(--ease); }
 .tile:hover img { transform: scale(1.07); }
 .tile span { position: absolute; inset: auto 0 0 0; padding: 48px 22px 18px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; background: linear-gradient(0deg, #0d0c0ad9, transparent); transition: color 0.5s; }

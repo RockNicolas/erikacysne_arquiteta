@@ -1,0 +1,13 @@
+.contact { position: relative; overflow: clip; text-align: center; padding: clamp(110px, 14vw, 200px) var(--pad); }
+.bg { position: absolute; inset: 0; opacity: 0.28; }
+.bg img { object-fit: cover; object-position: center 60%; }
+.contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #0d0c0a55, #0d0c0a 75%); z-index: 1; }
+.content { position: relative; z-index: 2; }
+.content .title { font-size: clamp(40px, 6.4vw, 96px); max-width: 14ch; margin-inline: auto; }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 44px 0 64px; }
+.handle { text-transform: uppercase; max-width: 100%; }
+.list { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 64px; }
+.list a { display: flex; flex-direction: column; overflow-wrap: anywhere; transition: color 0.4s; }
+.list a:hover { color: var(--gold2); }
+.list small { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+@media (max-width: 600px) { .list a { font-size: 15px; } .handle { letter-spacing: 0.1em; } }

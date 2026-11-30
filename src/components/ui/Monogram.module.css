@@ -1,0 +1,4 @@
+.mono { width: 42px; height: 42px; flex: none; border: 1px solid var(--gold); display: grid; place-items: center; position: relative; }
+.mono::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(201, 164, 107, 0.55); }
+.mono span { font-family: var(--font-serif), serif; color: var(--gold2); font-size: 19px; letter-spacing: -0.06em; line-height: 1; }
+@media (max-width: 600px) { .mono { width: 36px; height: 36px; } }

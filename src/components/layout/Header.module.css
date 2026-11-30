@@ -1,0 +1,19 @@
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px clamp(20px, 4vw, 56px); background: linear-gradient(rgba(13, 12, 10, 0.96), rgba(13, 12, 10, 0.82)); }
+.brand { display: flex; align-items: center; gap: 14px; }
+.name { display: flex; flex-direction: column; font-size: 15px; letter-spacing: 0.34em; color: var(--gold2); line-height: 1.2; white-space: nowrap; }
+.name small { font-size: 8.5px; letter-spacing: 0.38em; color: var(--mut); margin-top: 4px; }
+.links { display: flex; gap: 36px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; }
+.links a { position: relative; padding: 10px 0; }
+.links a::after { content: ""; position: absolute; left: 0; bottom: 4px; height: 1px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.5s; }
+.links a:hover::after, .links a.active::after { transform: scaleX(1); transform-origin: left; }
+.links a.active { color: var(--gold2); }
+.nav .cta { min-height: 44px; padding: 0 20px; font-size: 11px; }
+@media (max-width: 980px) {
+  .links a:not(.page) { display: none; }
+  .links { gap: 0; }
+}
+@media (max-width: 600px) {
+  .name { font-size: 12px; letter-spacing: 0.26em; }
+  .name small { display: none; }
+  .nav .cta { display: none; }
+}

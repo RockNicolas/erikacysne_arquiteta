@@ -1,0 +1,7 @@
+.marquee { overflow: clip; padding-top: 10px; }
+.track { display: flex; width: max-content; animation: slide 60s linear infinite; }
+.item { position: relative; height: 300px; aspect-ratio: 3 / 2; margin-right: 14px; }
+.item img { object-fit: cover; filter: grayscale(0.25) brightness(0.85); transition: filter 0.6s; }
+.item img:hover { filter: none; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (max-width: 600px) { .item { height: 200px; } }

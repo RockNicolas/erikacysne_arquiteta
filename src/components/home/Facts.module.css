@@ -1,0 +1,10 @@
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); gap: 1px; background: var(--line); }
+.cell { background: var(--ink); }
+.fact { padding: 40px clamp(18px, 3vw, 44px); display: flex; align-items: center; gap: 18px; }
+.fact b { font-family: var(--font-serif), serif; font-weight: 400; font-size: 54px; color: var(--gold2); line-height: 1; }
+.fact span { font-size: 13px; letter-spacing: 0.06em; color: var(--mut); line-height: 1.5; }
+@media (max-width: 980px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact { flex-direction: column; align-items: flex-start; gap: 8px; padding-block: 28px; }
+  .fact b { font-size: 42px; }
+}

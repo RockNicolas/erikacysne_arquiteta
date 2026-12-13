@@ -2,7 +2,7 @@ export const categories = {
   residencial: "Residencial",
   comercial: "Comercial",
   condominio: "Condomínio",
-  mostras: "Mostra",
+  mostras: "Amostra",
 } as const;
 
 export type Category = keyof typeof categories;
@@ -66,14 +66,14 @@ export interface Project {
  */
 export const projectsPage = {
   title: "Projetos",
-  intro: "16 anos de projetos residenciais, comerciais, condominiais e de mostras. Escolha um tipo de projeto para ver as imagens.",
+  intro: "16 anos de projetos residenciais, comerciais, condominiais e de amostras. Escolha um tipo de projeto para ver as imagens.",
   filterLabel: "Filtrar projetos",
   roomLabel: "Filtrar por ambiente",
   roomName: "Ambiente",
   emptyRoom: "Fotos em breve.",
   allRooms: "Todos",
   highlights: "Apartamentos e residências",
-  tabs: { residencial: "Residenciais", comercial: "Comerciais", condominio: "Condominiais", mostras: "Mostras" },
+  tabs: { residencial: "Residenciais", comercial: "Comerciais", condominio: "Condominiais", mostras: "Amostras" },
 };
 
 export const projects: Project[] = [

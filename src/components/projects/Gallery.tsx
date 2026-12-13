@@ -22,8 +22,8 @@ export function Gallery({ title, images }: { title: string; images: ProjectImage
               alt={image.alt}
               width={image.width}
               height={image.height}
-              // Fotos quadradas ficam inteiras, sem o corte 3:2 das demais.
-              style={Math.abs(image.width - image.height) < 10 ? { aspectRatio: "1" } : undefined}
+              // A foto aparece inteira, na proporção original.
+              style={{ aspectRatio: `${image.width} / ${image.height}` }}
               sizes={i === 0 ? "(max-width: 1200px) 100vw, 1200px" : "(max-width: 700px) 100vw, 600px"}
               loading={i === 0 ? "eager" : "lazy"}
             />

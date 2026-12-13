@@ -22,8 +22,8 @@ export const rooms = {
     "varanda-gourmet": "Varanda gourmet",
     "deck-piscinas": "Deck e piscinas",
   },
-  comercial: {},
-  mostras: {},
+  comercial: { fachada: "Fachada" },
+  mostras: { fachada: "Fachada" },
   condominio: {
     fachada: "Fachada",
     lazer: "Lazer",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
   },
   {
     slug: "residencial-montese",
-    title: "Residencial Montese",
+    title: "Condomínio Residencial Montese",
     category: "condominio",
     images: [
       { src: "montese", alt: "Fachada noturna do Residencial Montese", width: 1080, height: 506, rooms: ["fachada"] },
@@ -136,6 +136,16 @@ export const projects: Project[] = [
     category: "condominio",
     images: [
       { src: "fachada2", alt: "Área comum de condomínio com cobogós", width: 1570, height: 672, rooms: ["convivencia"] },
+    ],
+  },
+  {
+    slug: "imperial-pallace-buffet",
+    title: "Imperial Pallace Buffet",
+    category: "comercial",
+    images: [
+      { src: "imperial1", alt: "Fachada do Imperial Pallace Buffet vista de frente", width: 1080, height: 569, rooms: ["fachada"] },
+      { src: "imperial2", alt: "Entrada do Imperial Pallace Buffet com jardim vertical", width: 1079, height: 604, rooms: ["fachada"] },
+      { src: "imperial3", alt: "Escadaria do salão do Imperial Pallace Buffet com lustre e flores", width: 1080, height: 1079 },
     ],
   },
   {
@@ -188,14 +198,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "espaco-comercial",
-    title: "Espaço comercial",
-    category: "comercial",
-    images: [
-      { src: "loja", alt: "Loja com expositores e bancada de atendimento", width: 440, height: 406 },
-    ],
-  },
-  {
     slug: "banho-social",
     title: "Banho social",
     category: "residencial",
@@ -205,10 +207,10 @@ export const projects: Project[] = [
   },
   {
     slug: "condominio-residencial",
-    title: "Cacilda Queiroz",
+    title: "Condomínio Cacilda Queirós",
     category: "condominio",
     images: [
-      { src: "condominio", alt: "Entrada do Condomínio Cacilda Queiroz", width: 580, height: 326, rooms: ["fachada"] },
+      { src: "condominio", alt: "Entrada do Condomínio Cacilda Queirós", width: 580, height: 326, rooms: ["fachada"] },
     ],
   },
   {
@@ -247,6 +249,7 @@ export const projects: Project[] = [
       { src: "casacor1", alt: "Cozinha com mesa de jantar posta e armários escuros", width: 1080, height: 1077 },
       { src: "casacor2", alt: "Detalhe da suíte com cabeceira estofada e luminária pendente", width: 1080, height: 1077 },
       { src: "casacor3", alt: "Banheiro acessível com bancada iluminada", width: 1080, height: 1077 },
+      { src: "loja", alt: "Loja com expositores e bancada de atendimento", width: 440, height: 406 },
     ],
   },
 ];

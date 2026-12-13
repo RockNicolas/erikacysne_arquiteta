@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { categories, projects, projectsPage, rooms, type Category, type Room } from "@/content/projects";
+import { categories, projects, projectsPage, rooms, type Category, type ProjectImage, type Room } from "@/content/projects";
 import { Gallery } from "./Gallery";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./ProjectsPage.module.css";
@@ -15,11 +15,20 @@ function labelOf(category: Category, room?: Room) {
   return room && (rooms[category] as Partial<Record<Room, string>>)[room];
 }
 
+/** Nas fachadas a legenda é o nome do lugar; nas demais abas, o do ambiente, sem cliente. */
+function captionOf(category: Category, place: string, image: ProjectImage, room?: Room) {
+  if (room === "fachada" || room === "fachadas") return place;
+  return room ? labelOf(category, room) : (image.caption ?? labelOf(category, image.rooms?.[0]));
+}
+
 function imagesOf(category: Category, room?: Room) {
   return projects
     .filter((p) => p.category === category)
-    .flatMap((p) => p.images.filter((i) => !room || i.rooms?.includes(room)))
-    .map((i) => ({ ...i, caption: room ? labelOf(category, room) : (i.caption ?? labelOf(category, i.rooms?.[0])) }));
+    .flatMap((p) =>
+      p.images
+        .filter((i) => !room || i.rooms?.includes(room))
+        .map((i) => ({ ...i, caption: captionOf(category, p.title, i, room) })),
+    );
 }
 
 export function ProjectsExplorer() {
@@ -29,22 +38,19 @@ export function ProjectsExplorer() {
 
   const inCategory = projects.filter((p) => p.category === filter);
   const highlights = inCategory.filter((p) => p.highlight);
-  // Comerciais e Mostras listam os projetos; nas outras abas as fotos entram avulsas, sem nome de cliente ou condomínio.
+  // Comerciais e Amostras abrem na lista de projetos; nas outras abas as fotos entram avulsas.
   const byProject = filter === "comercial" || filter === "mostras";
-  const showCards = byProject || tab === "destaques";
+  const showCards = (byProject && tab === "todos") || tab === "destaques";
 
   const roomTabs = (Object.entries(rooms[filter]) as [Room, string][])
     .map(([id, label]) => ({ id, label, images: imagesOf(filter, id) }));
   const activeRoom = roomTabs.find((room) => room.id === tab);
 
-  const subTabs: { id: Tab; label: string }[] =
-    byProject
-      ? []
-      : [
-          { id: "todos", label: projectsPage.allRooms },
-          ...(highlights.length > 0 ? [{ id: "destaques" as const, label: projectsPage.highlights }] : []),
-          ...roomTabs,
-        ];
+  const subTabs: { id: Tab; label: string }[] = [
+    { id: "todos", label: projectsPage.allRooms },
+    ...(highlights.length > 0 ? [{ id: "destaques" as const, label: projectsPage.highlights }] : []),
+    ...roomTabs,
+  ];
 
   return (
     <>

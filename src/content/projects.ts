@@ -146,6 +146,7 @@ export const projects: Project[] = [
       { src: "imperial1", alt: "Fachada do Imperial Pallace Buffet vista de frente", width: 1080, height: 569, rooms: ["fachada"] },
       { src: "imperial2", alt: "Entrada do Imperial Pallace Buffet com jardim vertical", width: 1079, height: 604, rooms: ["fachada"] },
       { src: "imperial3", alt: "Escadaria do salão do Imperial Pallace Buffet com lustre e flores", width: 1080, height: 1079 },
+      { src: "imperial4", alt: "Debutante diante da escadaria e dos lustres do Imperial Pallace Buffet", width: 1080, height: 1300 },
     ],
   },
   {

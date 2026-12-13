@@ -12,7 +12,7 @@ export const facts = [
   { value: "16", label: ["anos de atuação", "em arquitetura"] },
   { value: "NE", label: ["projetos em vários", "estados do Nordeste"] },
   { value: "3D", label: ["imagens realistas de", "todos os ambientes"] },
-  { value: "1×", label: ["visita técnica semanal", "na sua obra"] },
+  { value: "Obra", label: ["acompanhamento", "personalizado"] },
 ];
 
 export const about = {
@@ -82,12 +82,12 @@ export const process = {
   title: "Atender sua necessidade",
   highlight: "é a nossa prioridade.",
   steps: [
-    { title: "Briefing", duration: "1 semana com o cliente", text: "Formulário com perguntas e imagens para entender desejos, necessidades e montar o programa do projeto. Inicia na primeira reunião e tem continuidade até a apresentação do estudo preliminar." },
-    { title: "Estudo preliminar", duration: "30 dias úteis", text: "Layout em planta baixa e volumetria 3D: testamos função, circulação e fluxo. Até 2 alterações." },
-    { title: "Anteprojeto", duration: "30 dias úteis", text: "O momento mais aguardado: imagens 3D realistas com acabamentos, revestimentos e iluminação definitivos." },
-    { title: "Projeto executivo", duration: "30 dias úteis", text: "O detalhamento completo, com todas as informações necessárias para executar a obra." },
-    { title: "Orçamentação", duration: "10 dias úteis", text: "Planilha de todos os itens, equalizada com no mínimo dois fornecedores de confiança." },
-    { title: "Acompanhamento", duration: "Personalizado para cada tipo de projeto", text: "Visitas técnicas à obra e idas às lojas com agendamento, para que tudo saia conforme o projeto." },
+    { title: "Briefing", text: "Formulário com perguntas e imagens para entender desejos, necessidades e montar o programa do projeto. Inicia na primeira reunião e tem continuidade até a apresentação do estudo preliminar." },
+    { title: "Estudo preliminar", text: "Layout em planta baixa e volumetria 3D: testamos função, circulação e fluxo. Até 2 alterações." },
+    { title: "Anteprojeto", text: "O momento mais aguardado: imagens 3D realistas com acabamentos, revestimentos e iluminação definitivos." },
+    { title: "Projeto executivo", text: "O detalhamento completo, com todas as informações necessárias para executar a obra." },
+    { title: "Orçamentação", text: "Planilha de todos os itens, equalizada com no mínimo dois fornecedores de confiança." },
+    { title: "Acompanhamento", text: "Visitas técnicas à obra e idas às lojas com agendamento, para que tudo saia conforme o projeto." },
   ],
 };
 

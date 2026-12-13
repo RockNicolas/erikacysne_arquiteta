@@ -15,7 +15,6 @@ export function Process() {
             <Reveal className={styles.step} delay={i * 0.12}>
               <span className={styles.dot} />
               <h3>{step.title}</h3>
-              <span className={styles.duration}>{step.duration}</span>
               <p>{step.text}</p>
             </Reveal>
           </li>

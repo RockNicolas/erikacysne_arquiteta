@@ -25,6 +25,7 @@ function imagesOf(category: Category, room?: Room) {
 export function ProjectsExplorer() {
   const [filter, setFilter] = useState<Category>("residencial");
   const [tab, setTab] = useState<Tab>("todos");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const inCategory = projects.filter((p) => p.category === filter);
   const highlights = inCategory.filter((p) => p.highlight);
@@ -32,8 +33,7 @@ export function ProjectsExplorer() {
   const showCards = filter === "comercial" || tab === "destaques";
 
   const roomTabs = (Object.entries(rooms[filter]) as [Room, string][])
-    .map(([id, label]) => ({ id, label, images: imagesOf(filter, id) }))
-    .filter((room) => room.images.length > 0);
+    .map(([id, label]) => ({ id, label, images: imagesOf(filter, id) }));
   const activeRoom = roomTabs.find((room) => room.id === tab);
 
   const subTabs: { id: Tab; label: string }[] =
@@ -56,6 +56,7 @@ export function ProjectsExplorer() {
             onClick={() => {
               setFilter(f.id);
               setTab("todos");
+              setMenuOpen(false);
             }}
           >
             {f.label}
@@ -63,12 +64,27 @@ export function ProjectsExplorer() {
         ))}
       </div>
       {subTabs.length > 0 && (
-        <div className={styles.rooms} role="group" aria-label={projectsPage.roomLabel}>
-          {subTabs.map((t) => (
-            <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>
-              {t.label}
-            </button>
-          ))}
+        <div className={styles.rooms}>
+          {/* No celular a lista fica recolhida neste botão; no computador ela aparece sempre. */}
+          <button type="button" className={styles.picker} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+            <small>{projectsPage.roomName}</small>
+            <b>{subTabs.find((t) => t.id === tab)?.label}</b>
+          </button>
+          <div className={`${styles.list} ${menuOpen ? styles.open : ""}`} role="group" aria-label={projectsPage.roomLabel}>
+            {subTabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={tab === t.id}
+                onClick={() => {
+                  setTab(t.id);
+                  setMenuOpen(false);
+                }}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
       )}
       {showCards ? (
@@ -77,6 +93,8 @@ export function ProjectsExplorer() {
             <ProjectCard key={project.slug} project={project} index={i} />
           ))}
         </div>
+      ) : activeRoom && activeRoom.images.length === 0 ? (
+        <p className={styles.empty}>{projectsPage.emptyRoom}</p>
       ) : (
         <div className={styles.photos} key={`${filter}-${tab}`}>
           <Gallery title={activeRoom?.label ?? projectsPage.tabs[filter]} images={activeRoom?.images ?? imagesOf(filter)} />

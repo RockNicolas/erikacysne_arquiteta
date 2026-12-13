@@ -6,7 +6,7 @@ export const categories = {
 
 export type Category = keyof typeof categories;
 
-/** Ambientes que viram abas em /projetos. Uma aba só aparece quando há pelo menos uma imagem. */
+/** Ambientes que viram abas em /projetos. Aba sem foto mostra o aviso "em breve". */
 export const rooms = {
   residencial: {
     fachadas: "Fachadas",
@@ -14,8 +14,6 @@ export const rooms = {
     jantar: "Sala de jantar",
     "quarto-casal": "Quarto casal",
     "quarto-infantil": "Quarto infantil",
-    "quarto-jovem": "Quarto jovem",
-    banheiro: "Banheiro",
     cozinha: "Cozinha",
     "cozinha-integrada": "Cozinha integrada",
     "area-de-servico": "Área de serviço",
@@ -69,6 +67,8 @@ export const projectsPage = {
   intro: "16 anos de projetos residenciais, comerciais e condominiais. Escolha um tipo de projeto para ver as imagens.",
   filterLabel: "Filtrar projetos",
   roomLabel: "Filtrar por ambiente",
+  roomName: "Ambiente",
+  emptyRoom: "Fotos em breve.",
   allRooms: "Todos",
   highlights: "Apartamentos e residências",
   tabs: { residencial: "Residenciais", comercial: "Comerciais", condominio: "Condominiais" },
@@ -114,7 +114,6 @@ export const projects: Project[] = [
   },
   {
     slug: "residencia-de-praia",
-    highlight: true,
     title: "Residência de praia",
     category: "residencial",
     images: [
@@ -155,7 +154,6 @@ export const projects: Project[] = [
   },
   {
     slug: "residencia-contemporanea",
-    highlight: true,
     title: "Residência contemporânea",
     category: "residencial",
     images: [
@@ -200,7 +198,7 @@ export const projects: Project[] = [
     title: "Banho social",
     category: "residencial",
     images: [
-      { src: "banho", alt: "Banheiro com bancada dupla", width: 823, height: 463, rooms: ["banheiro"] },
+      { src: "banho", alt: "Banheiro com bancada dupla", width: 823, height: 463, caption: "Banheiro" },
     ],
   },
   {
@@ -216,7 +214,7 @@ export const projects: Project[] = [
     title: "Quarto jovem",
     category: "residencial",
     images: [
-      { src: "quartojovem", alt: "Quarto jovem com mesa gamer e painel de madeira", width: 540, height: 342, rooms: ["quarto-jovem"] },
+      { src: "quartojovem", alt: "Quarto jovem com mesa gamer e painel de madeira", width: 540, height: 342, caption: "Quarto jovem" },
     ],
   },
   {

@@ -36,3 +36,7 @@
   .content :global(.kicker) { text-shadow: 0 1px 8px #000, 0 0 2px #000; }
   .ctas { flex-direction: column; align-items: stretch; gap: 10px; }
 }
+/* Telas largas e baixas (ultrawide): a foto ocupa só o lado direito, para não ampliar e cortar demais. */
+@media (min-aspect-ratio: 2/1) and (min-width: 981px) {
+  .bg { left: 42%; mask-image: linear-gradient(90deg, transparent, #000 30%); }
+}

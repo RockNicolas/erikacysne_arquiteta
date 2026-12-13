@@ -15,6 +15,9 @@ export const rooms = {
     jantar: "Sala de jantar",
     "quarto-casal": "Quarto casal",
     "quarto-infantil": "Quarto infantil",
+    "quarto-adolescente-feminino": "Quarto adolescente feminino",
+    "quarto-adolescente-masculino": "Quarto adolescente masculino",
+    "banheiro-suite-casal": "Banheiro suíte casal",
     cozinha: "Cozinha",
     "cozinha-integrada": "Cozinha integrada",
     "area-de-servico": "Área de serviço",
@@ -159,10 +162,14 @@ export const projects: Project[] = [
   },
   {
     slug: "estudio-home-office",
-    title: "Estúdio & home office",
+    title: "Quarto adolescente feminino",
     category: "residencial",
     images: [
-      { src: "estudio", alt: "Home office com piano e estantes", width: 866, height: 563, caption: "Home office" },
+      { src: "adolescente1", alt: "Quarto com duas camas, cabeceira estofada e painel de TV", width: 1076, height: 602, rooms: ["quarto-adolescente-feminino"] },
+      { src: "adolescente2", alt: "Painel de TV com gavetas e nicho no quarto", width: 1076, height: 602, rooms: ["quarto-adolescente-feminino"] },
+      { src: "estudio", alt: "Home office com piano e estantes", width: 866, height: 563, rooms: ["quarto-adolescente-feminino"] },
+      { src: "adolescente3", alt: "Quarto em verde-claro com cama, armário, prateleiras e bancada de estudos", width: 1080, height: 604, rooms: ["quarto-adolescente-feminino"] },
+      { src: "adolescente4", alt: "Quarto com cama, cabeceira estofada, armário em madeira clara e quadros", width: 1080, height: 604, rooms: ["quarto-adolescente-feminino"] },
     ],
   },
   {
@@ -200,10 +207,11 @@ export const projects: Project[] = [
   },
   {
     slug: "banho-social",
-    title: "Banho social",
+    title: "Banheiro suíte casal",
     category: "residencial",
     images: [
-      { src: "banho", alt: "Banheiro com bancada dupla", width: 823, height: 463, caption: "Banheiro" },
+      { src: "banheiro-suite1", alt: "Banheiro da suíte com bancada dupla, metais dourados e box de vidro", width: 1076, height: 602, rooms: ["banheiro-suite-casal"] },
+      { src: "banho", alt: "Banheiro com bancada dupla", width: 823, height: 463, rooms: ["banheiro-suite-casal"] },
     ],
   },
   {
@@ -216,10 +224,11 @@ export const projects: Project[] = [
   },
   {
     slug: "quarto-jovem",
-    title: "Quarto jovem",
+    title: "Quarto adolescente masculino",
     category: "residencial",
     images: [
-      { src: "quartojovem", alt: "Quarto jovem com mesa gamer e painel de madeira", width: 540, height: 342, caption: "Quarto jovem" },
+      { src: "masculino2", alt: "Quarto com cama, mesa gamer, quadros de bandas e painel de madeira", width: 1076, height: 679, rooms: ["quarto-adolescente-masculino"] },
+      { src: "masculino1", alt: "Painel de TV e cadeira gamer no quarto", width: 1076, height: 605, rooms: ["quarto-adolescente-masculino"] },
     ],
   },
   {

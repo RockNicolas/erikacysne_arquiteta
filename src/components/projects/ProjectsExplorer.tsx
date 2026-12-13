@@ -1,13 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { categories, projects, projectsPage, rooms, type Category, type ProjectImage, type Room } from "@/content/projects";
 import { Gallery } from "./Gallery";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./ProjectsPage.module.css";
 
-/** "todos": fotos avulsas; "destaques": apartamentos e residências completos; ou um ambiente. */
-type Tab = Room | "todos" | "destaques";
+/** "todos": um cartão por ambiente; "destaques": apartamentos e residências completos; ou um grupo. */
+type Tab = string;
+
+interface Group {
+  id: Tab;
+  label: string;
+  images: ProjectImage[];
+}
 
 const filters = (Object.keys(categories) as Category[]).map((id) => ({ id, label: projectsPage.tabs[id] }));
 
@@ -15,20 +22,14 @@ function labelOf(category: Category, room?: Room) {
   return room && (rooms[category] as Partial<Record<Room, string>>)[room];
 }
 
-/** Nas fachadas a legenda é o nome do lugar; nas demais abas, o do ambiente, sem cliente. */
-function captionOf(category: Category, place: string, image: ProjectImage, room?: Room) {
-  if (room === "fachada" || room === "fachadas") return place;
-  return room ? labelOf(category, room) : (image.caption ?? labelOf(category, image.rooms?.[0]));
-}
 
-function imagesOf(category: Category, room?: Room) {
+const isFacade = (id: Tab) => id === "fachada" || id === "fachadas";
+
+/** Nenhuma foto leva legenda repetida; nas fachadas, "place" separa os lugares. */
+function imagesOf(category: Category, match: (image: ProjectImage) => boolean) {
   return projects
     .filter((p) => p.category === category)
-    .flatMap((p) =>
-      p.images
-        .filter((i) => !room || i.rooms?.includes(room))
-        .map((i) => ({ ...i, caption: captionOf(category, p.title, i, room) })),
-    );
+    .flatMap((p) => p.images.filter(match).map((i) => ({ ...i, place: p.title, caption: undefined })));
 }
 
 export function ProjectsExplorer() {
@@ -42,9 +43,26 @@ export function ProjectsExplorer() {
   const byProject = filter === "comercial" || filter === "mostras";
   const showCards = (byProject && tab === "todos") || tab === "destaques";
 
-  const roomTabs = (Object.entries(rooms[filter]) as [Room, string][])
-    .map(([id, label]) => ({ id, label, images: imagesOf(filter, id) }));
-  const activeRoom = roomTabs.find((room) => room.id === tab);
+  const roomTabs = (Object.keys(rooms[filter]) as Room[])
+    .map((id) => ({ id: id as Tab, label: labelOf(filter, id)!, images: imagesOf(filter, (i) => !!i.rooms?.includes(id)) }));
+  // Fotos sem aba de ambiente (banheiro, home office...) ganham um cartão pelo nome da legenda.
+  const loose = inCategory.flatMap((p) => p.images).filter((i) => !i.rooms && i.caption);
+  const extras: Group[] = [...new Set(loose.map((i) => i.caption!))]
+    .map((label) => ({ id: label, label, images: imagesOf(filter, (i) => !i.rooms && i.caption === label) }));
+  const groups = [...roomTabs, ...extras];
+  const active = groups.find((group) => group.id === tab);
+
+  // Um cartão por ambiente; abas com exatamente as mesmas fotos aparecem uma vez só.
+  const seen = new Set<string>();
+  const used = new Set<string>();
+  const cards = groups.flatMap((group) => {
+    const key = group.images.map((i) => i.src).join();
+    if (!key || seen.has(key)) return [];
+    seen.add(key);
+    const cover = group.images.find((i) => !used.has(i.src)) ?? group.images[0];
+    used.add(cover.src);
+    return [{ ...group, cover }];
+  });
 
   const subTabs: { id: Tab; label: string }[] = [
     { id: "todos", label: projectsPage.allRooms },
@@ -75,7 +93,7 @@ export function ProjectsExplorer() {
           {/* No celular a lista fica recolhida neste botão; no computador ela aparece sempre. */}
           <button type="button" className={styles.picker} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             <small>{projectsPage.roomName}</small>
-            <b>{subTabs.find((t) => t.id === tab)?.label}</b>
+            <b>{active?.label ?? subTabs.find((t) => t.id === tab)?.label}</b>
           </button>
           <div className={`${styles.list} ${menuOpen ? styles.open : ""}`} role="group" aria-label={projectsPage.roomLabel}>
             {subTabs.map((t) => (
@@ -100,11 +118,36 @@ export function ProjectsExplorer() {
             <ProjectCard key={project.slug} project={project} index={i} />
           ))}
         </div>
-      ) : activeRoom && activeRoom.images.length === 0 ? (
+      ) : tab === "todos" ? (
+        <div className={styles.grid} key={filter}>
+          {cards.map((card) => (
+            <div key={card.id} className={styles.card}>
+              <button type="button" className={`${styles.link} ${styles.group}`} onClick={() => setTab(card.id)}>
+                <Image src={card.cover.src} alt={card.cover.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw" />
+                <span className={styles.info}>
+                  <span>
+                    <b>{card.label}</b>
+                    <small>{card.images.length === 1 ? "1 foto" : `${card.images.length} fotos`}</small>
+                  </span>
+                </span>
+              </button>
+            </div>
+          ))}
+        </div>
+      ) : !active || active.images.length === 0 ? (
         <p className={styles.empty}>{projectsPage.emptyRoom}</p>
       ) : (
         <div className={styles.photos} key={`${filter}-${tab}`}>
-          <Gallery title={activeRoom?.label ?? projectsPage.tabs[filter]} images={activeRoom?.images ?? imagesOf(filter)} />
+          {isFacade(active.id) ? (
+            [...new Set(active.images.map((i) => (i as ProjectImage & { place: string }).place))].map((place) => (
+              <section key={place}>
+                <h2 className={styles.place}>{place}</h2>
+                <Gallery title={place} images={active.images.filter((i) => (i as ProjectImage & { place: string }).place === place)} />
+              </section>
+            ))
+          ) : (
+            <Gallery title={active.label} images={active.images} />
+          )}
         </div>
       )}
     </>

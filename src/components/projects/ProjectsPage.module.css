@@ -22,6 +22,8 @@
 .card { position: relative; }
 .link { position: absolute; inset: 0; overflow: clip; background: #1b1814; }
 .wide { grid-column: span 2; }
+.group { appearance: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.place { margin: 0; padding: 20px var(--pad) 14px; text-align: center; font-family: var(--font-serif), serif; font-weight: 400; font-style: italic; font-size: 26px; color: var(--gold2); }
 .card img { object-fit: cover; transition: transform 1.4s var(--ease), filter 0.8s; }
 .link:hover img, .link:focus-visible img { transform: scale(1.06); filter: brightness(0.7); }
 .info { position: absolute; inset: auto 0 0 0; padding: 60px 28px 24px; background: linear-gradient(0deg, #0d0c0ae6, transparent); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }

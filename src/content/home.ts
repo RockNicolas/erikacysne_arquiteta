@@ -5,7 +5,7 @@ export const hero = {
   lead: "Projetos residenciais, comerciais e corporativos em capitais e no interior do Nordeste — do primeiro traço à entrega da obra.",
   primary: "Ver projetos",
   secondary: "Falar no WhatsApp",
-  image: "jantar3",
+  image: "abertura-sala",
 };
 
 export const facts = [
@@ -42,9 +42,9 @@ export const featured = {
       { slug: "cozinha-americana", image: "cozinha2", label: "Cozinha americana", alt: "Cozinha com bancada em granito preto" },
       { slug: "quarto-infantil", image: "quarto1", label: "Quarto infantil", alt: "Quarto infantil com marcenaria azul e madeira" },
       { slug: "jantar-bar", image: "jantar1", label: "Jantar & bar", alt: "Jantar com bar e adega" },
-      { slug: "estudio-home-office", image: "estudio", label: "Estúdio & home office", alt: "Home office com piano e estantes" },
+      { slug: "estudio-home-office", image: "estudio", label: "Quarto adolescente feminino", alt: "Home office com piano e estantes" },
       { slug: "living-jantar-claro", image: "sala", label: "Sala de estar", alt: "Sala de estar clara" },
-      { slug: "banho-social", image: "banho", label: "Banho social", alt: "Banheiro com bancada dupla" },
+      { slug: "banho-social", image: "banho", label: "Banheiro suíte casal", alt: "Banheiro com bancada dupla" },
       { slug: "suite-master", image: "suite", label: "Suíte master", alt: "Suíte de casal" },
     ],
   },

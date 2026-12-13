@@ -32,6 +32,7 @@ export default async function ProjectPage({ params }: Props) {
         <BackLink />
         <p className="kicker">{categories[project.category]}</p>
         <h1>{project.title}</h1>
+        {project.description && <p className={styles.count}>{project.description}</p>}
         <p className={styles.count}>{ui.images(project.images.length)}</p>
       </header>
       <Gallery title={project.title} images={project.images} />

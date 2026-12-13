@@ -1,40 +1,87 @@
 "use client";
 
 import { useState } from "react";
-import { categories, projects, projectsPage, type Category } from "@/content/projects";
+import { categories, projects, projectsPage, rooms, type Category, type Room } from "@/content/projects";
+import { Gallery } from "./Gallery";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./ProjectsPage.module.css";
 
-type Filter = Category | "todos";
+/** "todos": fotos avulsas; "destaques": apartamentos e residências completos; ou um ambiente. */
+type Tab = Room | "todos" | "destaques";
 
-const filters: { id: Filter; label: string; count: number }[] = [
-  { id: "todos", label: projectsPage.all, count: projects.length },
-  ...(Object.keys(categories) as Category[]).map((id) => ({
-    id,
-    label: categories[id],
-    count: projects.filter((p) => p.category === id).length,
-  })),
-];
+const filters = (Object.keys(categories) as Category[]).map((id) => ({ id, label: projectsPage.tabs[id] }));
+
+function labelOf(category: Category, room?: Room) {
+  return room && (rooms[category] as Partial<Record<Room, string>>)[room];
+}
+
+function imagesOf(category: Category, room?: Room) {
+  return projects
+    .filter((p) => p.category === category)
+    .flatMap((p) => p.images.filter((i) => !room || i.rooms?.includes(room)))
+    .map((i) => ({ ...i, caption: room ? labelOf(category, room) : (i.caption ?? labelOf(category, i.rooms?.[0])) }));
+}
 
 export function ProjectsExplorer() {
-  const [filter, setFilter] = useState<Filter>("todos");
-  const visible = filter === "todos" ? projects : projects.filter((p) => p.category === filter);
+  const [filter, setFilter] = useState<Category>("residencial");
+  const [tab, setTab] = useState<Tab>("todos");
+
+  const inCategory = projects.filter((p) => p.category === filter);
+  const highlights = inCategory.filter((p) => p.highlight);
+  // Comerciais mostra os projetos; nas outras abas as fotos entram avulsas, sem nome de cliente ou condomínio.
+  const showCards = filter === "comercial" || tab === "destaques";
+
+  const roomTabs = (Object.entries(rooms[filter]) as [Room, string][])
+    .map(([id, label]) => ({ id, label, images: imagesOf(filter, id) }))
+    .filter((room) => room.images.length > 0);
+  const activeRoom = roomTabs.find((room) => room.id === tab);
+
+  const subTabs: { id: Tab; label: string }[] =
+    filter === "comercial"
+      ? []
+      : [
+          { id: "todos", label: projectsPage.allRooms },
+          ...(highlights.length > 0 ? [{ id: "destaques" as const, label: projectsPage.highlights }] : []),
+          ...roomTabs,
+        ];
 
   return (
     <>
       <div className={styles.tabs} role="group" aria-label={projectsPage.filterLabel}>
         {filters.map((f) => (
-          <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={filter === f.id}
+            onClick={() => {
+              setFilter(f.id);
+              setTab("todos");
+            }}
+          >
             {f.label}
-            <sup>{f.count}</sup>
           </button>
         ))}
       </div>
-      <div className={styles.grid} key={filter}>
-        {visible.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
-        ))}
-      </div>
+      {subTabs.length > 0 && (
+        <div className={styles.rooms} role="group" aria-label={projectsPage.roomLabel}>
+          {subTabs.map((t) => (
+            <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {showCards ? (
+        <div className={styles.grid} key={`${filter}-${tab}`}>
+          {(tab === "destaques" ? highlights : inCategory).map((project, i) => (
+            <ProjectCard key={project.slug} project={project} index={i} />
+          ))}
+        </div>
+      ) : (
+        <div className={styles.photos} key={`${filter}-${tab}`}>
+          <Gallery title={activeRoom?.label ?? projectsPage.tabs[filter]} images={activeRoom?.images ?? imagesOf(filter)} />
+        </div>
+      )}
     </>
   );
 }

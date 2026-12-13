@@ -25,6 +25,7 @@ export function Gallery({ title, images }: { title: string; images: ProjectImage
               sizes={i === 0 ? "(max-width: 1200px) 100vw, 1200px" : "(max-width: 700px) 100vw, 600px"}
               loading={i === 0 ? "eager" : "lazy"}
             />
+            {image.caption && <span className={styles.caption}>{image.caption}</span>}
           </button>
           </Reveal>
         ))}

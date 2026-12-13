@@ -8,6 +8,11 @@
 .tabs button:hover { color: var(--ivory); }
 .tabs button[aria-pressed="true"] { color: var(--gold2); }
 .tabs button[aria-pressed="true"]::after { transform: scaleX(1); }
+.rooms { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px var(--pad) 0; }
+.rooms button { appearance: none; background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--mut); font-size: 13px; padding: 8px 18px; min-height: 40px; cursor: pointer; white-space: nowrap; transition: color 0.3s, border-color 0.3s; }
+.rooms button:hover { color: var(--ivory); }
+.rooms button[aria-pressed="true"] { color: var(--gold2); border-color: var(--gold); }
+.photos { padding: 24px 0 clamp(70px, 8vw, 110px); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 400px; grid-auto-flow: dense; gap: 10px; padding: 24px var(--pad) clamp(70px, 8vw, 110px); }
 .card { position: relative; }
 .link { position: absolute; inset: 0; overflow: clip; background: #1b1814; }
@@ -26,6 +31,7 @@
 @media (max-width: 600px) {
   .head { padding-top: 120px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; gap: 28px; margin-top: 36px; scrollbar-width: none; }
+  .rooms { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 280px; }
   .wide { grid-column: auto; }
   .more { display: none; }

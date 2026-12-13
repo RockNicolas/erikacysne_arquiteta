@@ -2,6 +2,7 @@ export const categories = {
   residencial: "Residencial",
   comercial: "Comercial",
   condominio: "Condomínio",
+  mostras: "Mostra",
 } as const;
 
 export type Category = keyof typeof categories;
@@ -22,6 +23,7 @@ export const rooms = {
     "deck-piscinas": "Deck e piscinas",
   },
   comercial: {},
+  mostras: {},
   condominio: {
     fachada: "Fachada",
     lazer: "Lazer",
@@ -64,14 +66,14 @@ export interface Project {
  */
 export const projectsPage = {
   title: "Projetos",
-  intro: "16 anos de projetos residenciais, comerciais e condominiais. Escolha um tipo de projeto para ver as imagens.",
+  intro: "16 anos de projetos residenciais, comerciais, condominiais e de mostras. Escolha um tipo de projeto para ver as imagens.",
   filterLabel: "Filtrar projetos",
   roomLabel: "Filtrar por ambiente",
   roomName: "Ambiente",
   emptyRoom: "Fotos em breve.",
   allRooms: "Todos",
   highlights: "Apartamentos e residências",
-  tabs: { residencial: "Residenciais", comercial: "Comerciais", condominio: "Condominiais" },
+  tabs: { residencial: "Residenciais", comercial: "Comerciais", condominio: "Condominiais", mostras: "Mostras" },
 };
 
 export const projects: Project[] = [
@@ -223,6 +225,28 @@ export const projects: Project[] = [
     category: "residencial",
     images: [
       { src: "cozinha3", alt: "Cozinha planejada em tons de cinza", width: 1090, height: 613, rooms: ["cozinha"] },
+    ],
+  },
+  {
+    slug: "area-de-lazer-piscina",
+    title: "Área de lazer · piscina",
+    category: "residencial",
+    images: [
+      { src: "piscina-lazer2", alt: "Piscina com deck de pedra e mesas junto à mata", width: 1076, height: 605, rooms: ["deck-piscinas"] },
+      { src: "piscina-lazer1", alt: "Vista do alto da piscina, escadaria e jardins", width: 1076, height: 603, rooms: ["deck-piscinas"] },
+    ],
+  },
+  {
+    slug: "casacor-ceara",
+    title: "CASACOR Ceará",
+    category: "mostras",
+    images: [
+      { src: "casacor5", alt: "Ambientes integrados com estar, suíte e bancada de jantar", width: 1080, height: 1077 },
+      { src: "casacor6", alt: "Sala de estar com painel de TV preto e mesa de centro oval", width: 1080, height: 1074 },
+      { src: "casacor4", alt: "Suíte integrada ao closet e à cozinha", width: 1080, height: 1077 },
+      { src: "casacor1", alt: "Cozinha com mesa de jantar posta e armários escuros", width: 1080, height: 1077 },
+      { src: "casacor2", alt: "Detalhe da suíte com cabeceira estofada e luminária pendente", width: 1080, height: 1077 },
+      { src: "casacor3", alt: "Banheiro acessível com bancada iluminada", width: 1080, height: 1077 },
     ],
   },
 ];

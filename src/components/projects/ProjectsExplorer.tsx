@@ -29,15 +29,16 @@ export function ProjectsExplorer() {
 
   const inCategory = projects.filter((p) => p.category === filter);
   const highlights = inCategory.filter((p) => p.highlight);
-  // Comerciais mostra os projetos; nas outras abas as fotos entram avulsas, sem nome de cliente ou condomínio.
-  const showCards = filter === "comercial" || tab === "destaques";
+  // Comerciais e Mostras listam os projetos; nas outras abas as fotos entram avulsas, sem nome de cliente ou condomínio.
+  const byProject = filter === "comercial" || filter === "mostras";
+  const showCards = byProject || tab === "destaques";
 
   const roomTabs = (Object.entries(rooms[filter]) as [Room, string][])
     .map(([id, label]) => ({ id, label, images: imagesOf(filter, id) }));
   const activeRoom = roomTabs.find((room) => room.id === tab);
 
   const subTabs: { id: Tab; label: string }[] =
-    filter === "comercial"
+    byProject
       ? []
       : [
           { id: "todos", label: projectsPage.allRooms },

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { categories, projects, projectsPage, rooms, type Category, type ProjectImage, type Room } from "@/content/projects";
 import { Gallery } from "./Gallery";
 import { ProjectCard } from "./ProjectCard";
@@ -32,10 +33,70 @@ function imagesOf(category: Category, match: (image: ProjectImage) => boolean) {
     .flatMap((p) => p.images.filter(match).map((i) => ({ ...i, place: p.title, caption: undefined })));
 }
 
+/** A categoria e o ambiente ficam no endereço, para o "voltar" do celular funcionar. */
 export function ProjectsExplorer() {
-  const [filter, setFilter] = useState<Category>("residencial");
-  const [tab, setTab] = useState<Tab>("todos");
+  return (
+    <Suspense fallback={<Explorer query="" />}>
+      <FromUrl />
+    </Suspense>
+  );
+}
+
+function FromUrl() {
+  return <Explorer query={useSearchParams().toString()} />;
+}
+
+function Explorer({ query }: { query: string }) {
+  const params = new URLSearchParams(query);
+  const asked = params.get("tipo") ?? "";
+  const filter: Category = Object.hasOwn(categories, asked) ? (asked as Category) : "residencial";
+  const tab: Tab = params.get("ambiente") ?? "todos";
   const [menuOpen, setMenuOpen] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  const scrollTo = useRef<number | null>(null);
+  const listY = useRef<number | null>(null);
+
+  /** Entrar em um ambiente cria um passo no histórico; as demais trocas só atualizam o endereço. */
+  function go(nextFilter: Category, nextTab: Tab) {
+    setMenuOpen(false);
+    if (nextFilter === filter && nextTab === tab) return;
+    // Voltar para "Todos" desfaz o passo criado ao entrar.
+    if (nextFilter === filter && nextTab === "todos" && listY.current !== null) return window.history.back();
+
+    const next = new URLSearchParams();
+    if (nextFilter !== "residencial") next.set("tipo", nextFilter);
+    if (nextTab !== "todos") next.set("ambiente", nextTab);
+    const url = next.size ? `?${next}` : window.location.pathname;
+
+    if (nextTab !== "todos" && top.current) {
+      // O ambiente abre do começo, logo abaixo do topo do site.
+      const start = top.current.getBoundingClientRect().top + window.scrollY - 90;
+      scrollTo.current = Math.min(window.scrollY, start);
+    }
+    if (tab === "todos" && nextTab !== "todos") {
+      listY.current = window.scrollY;
+      window.history.pushState(null, "", url);
+    } else {
+      if (nextFilter !== filter) listY.current = null;
+      window.history.replaceState(null, "", url);
+    }
+  }
+
+  useEffect(() => {
+    const back = () => {
+      scrollTo.current = listY.current;
+      listY.current = null;
+      setMenuOpen(false);
+    };
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (scrollTo.current === null) return;
+    window.scrollTo({ top: scrollTo.current, behavior: "instant" });
+    scrollTo.current = null;
+  }, [query]);
 
   const inCategory = projects.filter((p) => p.category === filter);
   const highlights = inCategory.filter((p) => p.highlight);
@@ -78,18 +139,14 @@ export function ProjectsExplorer() {
             key={f.id}
             type="button"
             aria-pressed={filter === f.id}
-            onClick={() => {
-              setFilter(f.id);
-              setTab("todos");
-              setMenuOpen(false);
-            }}
+            onClick={() => go(f.id, "todos")}
           >
             {f.label}
           </button>
         ))}
       </div>
       {subTabs.length > 0 && (
-        <div className={styles.rooms}>
+        <div className={styles.rooms} ref={top}>
           {/* No celular a lista fica recolhida neste botão; no computador ela aparece sempre. */}
           <button type="button" className={styles.picker} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             <small>{projectsPage.roomName}</small>
@@ -101,10 +158,7 @@ export function ProjectsExplorer() {
                 key={t.id}
                 type="button"
                 aria-pressed={tab === t.id}
-                onClick={() => {
-                  setTab(t.id);
-                  setMenuOpen(false);
-                }}
+                onClick={() => go(filter, t.id)}
               >
                 {t.label}
               </button>
@@ -122,7 +176,7 @@ export function ProjectsExplorer() {
         <div className={styles.grid} key={filter}>
           {cards.map((card) => (
             <div key={card.id} className={styles.card}>
-              <button type="button" className={`${styles.link} ${styles.group}`} onClick={() => setTab(card.id)}>
+              <button type="button" className={`${styles.link} ${styles.group}`} onClick={() => go(filter, card.id)}>
                 <Image src={card.cover.src} alt={card.cover.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw" />
                 <span className={styles.info}>
                   <span>

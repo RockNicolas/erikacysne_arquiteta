@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className={styles.page}>
       <header className={styles.head}>
-        <BackLink />
+        <BackLink category={project.category} />
         <p className="kicker">{categories[project.category]}</p>
         <h1>{project.title}</h1>
         {project.description && <p className={styles.count}>{project.description}</p>}

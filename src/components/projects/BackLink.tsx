@@ -8,10 +8,11 @@ import styles from "./ProjectDetail.module.css";
 
 const subscribe = () => () => {};
 
-export function BackLink() {
+/** Volta para a mesma categoria do projeto. */
+export function BackLink({ category }: { category: string }) {
   const homeSlug = useSyncExternalStore(subscribe, readOrigin, () => "");
   return (
-    <Link href={homeSlug ? `/#destaque-${homeSlug}` : "/projetos"} className={styles.back}>
+    <Link href={homeSlug ? `/#destaque-${homeSlug}` : category === "residencial" ? "/projetos" : `/projetos?tipo=${category}`} className={styles.back}>
       {homeSlug ? ui.backToHome : ui.backToProjects}
     </Link>
   );
